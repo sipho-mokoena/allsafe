@@ -1,7 +1,7 @@
 export default defineContentScript({
   matches: ["<all_urls>"],
   runAt: "document_end",
-  
+
   main() {
     console.log("AllSafe Content Script loaded");
 
@@ -18,7 +18,7 @@ export default defineContentScript({
         // Send message to background script for checking
         const result = await browser.runtime.sendMessage({
           action: "checkUrlSafety",
-          url: url
+          url: url,
         });
 
         // Show result near the link
@@ -29,7 +29,10 @@ export default defineContentScript({
     }
 
     // Function to show result near the link
-    function showResultNearLink(url: string, result: { isSafe: boolean; message: string }) {
+    function showResultNearLink(
+      url: string,
+      result: { isSafe: boolean; message: string },
+    ) {
       // Create notification element
       const notification = document.createElement("div");
       notification.style.cssText = `
@@ -43,9 +46,9 @@ export default defineContentScript({
         font-size: 14px;
         max-width: 300px;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        border: 1px solid ${result.isSafe ? '#bbf7d0' : '#fecaca'};
-        background-color: ${result.isSafe ? '#dcfce7' : '#fee2e2'};
-        color: ${result.isSafe ? '#166534' : '#991b1b'};
+        border: 1px solid ${result.isSafe ? "#bbf7d0" : "#fecaca"};
+        background-color: ${result.isSafe ? "#dcfce7" : "#fee2e2"};
+        color: ${result.isSafe ? "#166534" : "#991b1b"};
       `;
 
       notification.innerHTML = `
@@ -85,5 +88,5 @@ export default defineContentScript({
         }
       }, 10000);
     }
-  }
+  },
 });

@@ -55,13 +55,17 @@
   gap: 8px;
 }
 
-.checkButton, .currentTabButton {
+.checkButton,
+.currentTabButton {
   appearance: none;
   border-radius: 6px;
   height: 36px;
   padding: 0 16px;
   font-family: inherit;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
   cursor: pointer;
   display: flex;
   align-items: center;

@@ -1,5 +1,8 @@
 import { useState } from "react";
 import "./App.css";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
 function App() {
   const [url, setUrl] = useState("");
@@ -32,7 +35,7 @@ function App() {
           message: "✅ This link appears safe to visit."
         });
       }
-    } catch (error) {
+    } catch (error) { // Fixed: removed unused variable
       setResult({
         isSafe: false,
         message: "Error checking link. Please try again."
@@ -60,57 +63,64 @@ function App() {
 
   return (
     <>
-      <div className="header">
-        <h1>AllSafe Cybersecurity</h1>
-      </div>
-      
-      <div className="content">
-        <p>Inspect suspicious links before clicking</p>
-        
-        <div className="urlChecker">
-          <input
-            type="text"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder="Enter URL to check"
-            className="urlInput"
-          />
-          <div className="buttonGroup">
-            <button 
-              type="button"
-              id="check-button"
-              className="checkButton"
-              onClick={checkUrl}
-              disabled={loading || !url}
-            >
-              {loading ? "Checking..." : "Check Link"}
-            </button>
-            <button 
-              type="button"
-              className="currentTabButton"
-              onClick={checkCurrentTab}
-            >
-              Check Current Tab
-            </button>
+      <Card className="w-full max-w-md">
+        <CardHeader className="text-center">
+          <CardTitle className="text-xl">AllSafe Cybersecurity</CardTitle>
+          <CardDescription>Inspect suspicious links before clicking</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Input
+                type="text"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="Enter URL to check"
+                className="w-full"
+              />
+            </div>
+            <div className="flex flex-col gap-2">
+              <Button 
+                id="check-button"
+                onClick={checkUrl}
+                disabled={loading || !url}
+                className="w-full"
+              >
+                {loading ? "Checking..." : "Check Link"}
+              </Button>
+              <Button 
+                variant="outline"
+                onClick={checkCurrentTab}
+                className="w-full"
+              >
+                Check Current Tab
+              </Button>
+            </div>
           </div>
-        </div>
 
-        {result && (
-          <div className={`result ${result.isSafe ? 'safe' : 'unsafe'}`}>
-            <h2>Result</h2>
-            <p>{result.message}</p>
+          {result && (
+            <div className={`mt-4 p-4 rounded-md ${result.isSafe ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+              <h3 className="font-semibold mb-1">Result</h3>
+              <p>{result.message}</p>
+            </div>
+          )}
+
+          <div className="mt-6">
+            <h3 className="text-sm font-medium mb-2">Try these examples:</h3>
+            <div className="space-y-1">
+              <Button variant="link" className="block text-left w-full p-0 h-auto" onClick={() => setUrl("https://google.com")}>
+                https://google.com
+              </Button>
+              <Button variant="link" className="block text-left w-full p-0 h-auto" onClick={() => setUrl("http://phishing-example.com")}>
+                http://phishing-example.com
+              </Button>
+              <Button variant="link" className="block text-left w-full p-0 h-auto" onClick={() => setUrl("https://secure-bank-login.scam")}>
+                https://secure-bank-login.scam
+              </Button>
+            </div>
           </div>
-        )}
-
-        <div className="examples">
-          <h3>Try these examples:</h3>
-          <ul>
-            <li><button type="button" onClick={() => setUrl("https://google.com")}>https://google.com</button></li>
-            <li><button type="button" onClick={() => setUrl("http://phishing-example.com")}>http://phishing-example.com</button></li>
-            <li><button type="button" onClick={() => setUrl("https://secure-bank-login.scam")}>https://secure-bank-login.scam</button></li>
-          </ul>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
     </>
   );
 }

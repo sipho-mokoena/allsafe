@@ -1,5 +1,7 @@
 export default defineBackground(() => {
-  console.log("AllSafe Cybersecurity Extension loaded", { id: browser.runtime.id });
+  console.log("AllSafe Cybersecurity Extension loaded", {
+    id: browser.runtime.id,
+  });
 
   // Create context menu item for link checking
   browser.contextMenus.create({
@@ -26,13 +28,16 @@ export default defineBackground(() => {
     if (message.action === "checkUrlSafety") {
       // Simple validation for demo purposes
       const url = message.url;
-      const isSuspicious = url.includes("phishing") || url.includes("malware") || 
-                          url.includes("scam") || !url.startsWith("https://");
-      
-      const result = isSuspicious 
+      const isSuspicious =
+        url.includes("phishing") ||
+        url.includes("malware") ||
+        url.includes("scam") ||
+        !url.startsWith("https://");
+
+      const result = isSuspicious
         ? { isSafe: false, message: "⚠️ This link appears suspicious!" }
         : { isSafe: true, message: "✅ This link appears safe." };
-      
+
       sendResponse(result);
     }
   });

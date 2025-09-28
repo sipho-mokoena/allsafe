@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -24,7 +25,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+        <nav className="border-b">
+          <div className="flex container mx-auto px-4 py-2">
+            <Link href="/" className="font-bold text-lg mr-4">
+              AllSafe
+            </Link>
+            <Link href="/test" className="text-blue-600 hover:underline">
+              Test Components
+            </Link>
+          </div>
+        </nav>
+        <div className="container mx-auto px-4 py-8">{children}</div>
       </body>
     </html>
   );
