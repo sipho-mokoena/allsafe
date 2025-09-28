@@ -2,21 +2,13 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+
 
 export default function Home() {
   const [url, setUrl] = useState("");
-  const [_, setResult] = useState<{
-    isSafe: boolean;
-    message: string;
-  } | null>(null);
+  const [result, setResult] = useState<{ isSafe: boolean; message: string } | null>(null);
   const [loading, setLoading] = useState(false);
 
   const checkUrl = async () => {
@@ -28,32 +20,27 @@ export default function Home() {
     // Simulate API call to check URL safety
     try {
       // In a real app, this would call an actual security API
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await new Promise(resolve => setTimeout(resolve, 1500));
 
       // Simple validation for demo purposes
-      const isSuspicious =
-        url.includes("phishing") ||
-        url.includes("malware") ||
-        url.includes("scam") ||
-        !url.startsWith("https://");
+      const isSuspicious = url.includes("phishing") || url.includes("malware") ||
+        url.includes("scam") || !url.startsWith("https://");
 
       if (isSuspicious) {
         setResult({
           isSafe: false,
-          message:
-            "⚠️ This link appears suspicious. We recommend not clicking it.",
+          message: "This link appears suspicious. We recommend not clicking it."
         });
       } else {
         setResult({
           isSafe: true,
-          message: "✅ This link appears safe to visit.",
+          message: "This link appears safe to visit."
         });
       }
-    } catch (_) {
-      // Fixed: removed unused variable
+    } catch (error) { // Fixed: removed unused variable
       setResult({
         isSafe: false,
-        message: "Error checking link. Please try again.",
+        message: "Error checking link. Please try again."
       });
     } finally {
       setLoading(false);
@@ -61,32 +48,26 @@ export default function Home() {
   };
 
   return (
-    <div>
-      <main>
-        <h1>AllSafe Cybersecurity</h1>
-        <p>Inspect suspicious links before clicking</p>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>URL Safety Checker</CardTitle>
-            <CardDescription>
-              Enter a URL to check if it&#39;s safe to visit
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              <div>
-                <Input
-                  type="text"
-                  value={url}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    setUrl(e.target.value)
-                  }
-                  placeholder="Enter URL to check (e.g., https://example.com)"
-                  className="w-full"
-                />
-              </div>
+    <div className="flex flex-col items-center justify-center w-full h-full">
+      <Card className="w-full max-w-md">
+        <CardHeader className="text-center">
+          <CardTitle className="text-xl">AllSafe Cybersecurity</CardTitle>
+          <CardDescription>Inspect suspicious links before clicking</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Input
+                type="text"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="Enter URL to check"
+                className="w-full"
+              />
+            </div>
+            <div className="flex flex-col gap-2">
               <Button
+                id="check-button"
                 onClick={checkUrl}
                 disabled={loading || !url}
                 className="w-full"
@@ -94,45 +75,16 @@ export default function Home() {
                 {loading ? "Checking..." : "Check Link"}
               </Button>
             </div>
-          </CardContent>
-          {/* Fixed: removed unused CardFooter */}
-        </Card>
+          </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Examples</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              <Button
-                variant="link"
-                className="block text-left w-full p-0 h-auto"
-                onClick={() => setUrl("https://google.com")}
-              >
-                https://google.com
-              </Button>
-              <Button
-                variant="link"
-                className="block text-left w-full p-0 h-auto"
-                onClick={() => setUrl("http://phishing-example.com")}
-              >
-                http://phishing-example.com
-              </Button>
-              <Button
-                variant="link"
-                className="block text-left w-full p-0 h-auto"
-                onClick={() => setUrl("https://secure-bank-login.scam")}
-              >
-                https://secure-bank-login.scam
-              </Button>
+          {result && (
+            <div className={`mt-4 p-4 rounded-md ${result.isSafe ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+              <h3 className="font-semibold mb-1">Result</h3>
+              <p>{result.message}</p>
             </div>
-          </CardContent>
-        </Card>
-      </main>
-
-      <footer>
-        <p>AllSafe Cybersecurity MVP - Protecting you online</p>
-      </footer>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }

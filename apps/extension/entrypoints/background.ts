@@ -35,8 +35,8 @@ export default defineBackground(() => {
         !url.startsWith("https://");
 
       const result = isSuspicious
-        ? { isSafe: false, message: "⚠️ This link appears suspicious!" }
-        : { isSafe: true, message: "✅ This link appears safe." };
+        ? { isSafe: false, message: "This link appears suspicious!" }
+        : { isSafe: true, message: "This link appears safe." };
 
       sendResponse(result);
     }

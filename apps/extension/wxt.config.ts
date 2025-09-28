@@ -1,3 +1,5 @@
+import path from "path";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "wxt";
 
 // See https://wxt.dev/api/config.html
@@ -9,4 +11,12 @@ export default defineConfig({
     permissions: ["contextMenus", "activeTab", "tabs"],
     host_permissions: ["<all_urls>"],
   },
+  vite: () => ({
+    plugins: [tailwindcss()],
+    resolve: {
+      alias: {
+        "@": path.resolve(__dirname, "./"),
+      },
+    },
+  }),
 });
