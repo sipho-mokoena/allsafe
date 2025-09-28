@@ -8,7 +8,7 @@ export default defineConfig({
   manifest: {
     name: "AllSafe Cybersecurity - Link Inspector",
     description: "Inspect suspicious links before clicking to stay safe online",
-    permissions: ["contextMenus", "activeTab", "tabs"],
+    permissions: ["contextMenus", "storage", "activeTab", "scripting"],
     host_permissions: ["<all_urls>"],
   },
   vite: () => ({
