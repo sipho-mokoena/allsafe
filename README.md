@@ -1,3 +1,64 @@
+# AllSafe Cybersecurity - Link Inspector
+
+A simple cybersecurity application that helps users inspect suspicious links before clicking on them. This MVP provides basic functionality to check if a URL appears safe or potentially malicious.
+
+## Features
+
+- URL safety checking
+- Simple, clean interface
+- Example URLs for testing
+- Responsive design
+
+## What's inside?
+
+This Turborepo includes the following packages/apps:
+
+### Apps and Packages
+
+- `web`: Next.js application for the link inspector frontend
+- `docs`: Documentation site
+- `@repo/ui`: Shared React component library
+- `@repo/eslint-config`: ESLint configurations
+- `@repo/typescript-config`: TypeScript configurations
+
+Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+
+## Getting Started
+
+To run the development server:
+
+```bash
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the link inspector application.
+
+## How to Use
+
+1. Enter a URL in the input field
+2. Click "Check Link" to analyze the URL
+3. View the safety result:
+   - Green result: URL appears safe
+   - Red result: URL appears suspicious
+4. Try the example URLs for quick testing
+
+## Security Logic (Demo)
+
+This MVP uses simple heuristics to determine URL safety:
+- URLs containing "phishing", "malware", or "scam" are flagged as suspicious
+- URLs not starting with "https://" are flagged as suspicious
+- All other URLs are considered safe
+
+In a production environment, this would connect to actual security APIs and databases.
+
+## Learn More
+
+To learn more about the technologies used in this project:
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Turborepo Documentation](https://turborepo.com/docs)
+- [React Documentation](https://reactjs.org/docs/getting-started.html)
+
 # Turborepo starter
 
 This Turborepo starter is maintained by the Turborepo core team.
