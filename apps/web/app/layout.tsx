@@ -30,9 +30,6 @@ export default function RootLayout({
             <Link href="/" className="font-bold text-lg mr-4">
               AllSafe
             </Link>
-            <Link href="/test" className="text-blue-600 hover:underline">
-              Test Components
-            </Link>
           </div>
         </nav>
         <div className="container mx-auto px-4 py-8">{children}</div>

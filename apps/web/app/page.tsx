@@ -10,11 +10,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import styles from "./page.module.css";
 
 export default function Home() {
   const [url, setUrl] = useState("");
-  const [result, setResult] = useState<{
+  const [_, setResult] = useState<{
     isSafe: boolean;
     message: string;
   } | null>(null);
@@ -50,7 +49,7 @@ export default function Home() {
           message: "✅ This link appears safe to visit.",
         });
       }
-    } catch (error) {
+    } catch (_) {
       // Fixed: removed unused variable
       setResult({
         isSafe: false,
@@ -62,12 +61,12 @@ export default function Home() {
   };
 
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
+    <div>
+      <main>
         <h1>AllSafe Cybersecurity</h1>
         <p>Inspect suspicious links before clicking</p>
 
-        <Card className={styles.urlChecker}>
+        <Card>
           <CardHeader>
             <CardTitle>URL Safety Checker</CardTitle>
             <CardDescription>
@@ -99,7 +98,7 @@ export default function Home() {
           {/* Fixed: removed unused CardFooter */}
         </Card>
 
-        <Card className={styles.examples}>
+        <Card>
           <CardHeader>
             <CardTitle>Examples</CardTitle>
           </CardHeader>
@@ -131,7 +130,7 @@ export default function Home() {
         </Card>
       </main>
 
-      <footer className={styles.footer}>
+      <footer>
         <p>AllSafe Cybersecurity MVP - Protecting you online</p>
       </footer>
     </div>
